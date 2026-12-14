@@ -1,17 +1,14 @@
-﻿using Demo01.GenericClass;
-using Demo01.GenericConstrains.BaseClass;
-using Demo01.GenericConstrains.New__;
-using Demo01.GenericInterface;
-using Demo01.GenericMethods;
-using Demo01.MultipleTypeParameters;
-using System.ComponentModel;
+﻿using Demo01.CovarianceAndContravariance;
+using Demo01.CovarianceAndContravariance.Example_02;
+using Demo01.StaticMemebers;
+//using Demo01.GenericConstrains.BaseClass;
 
 namespace Demo01
 {
 
 	internal class Program
 	{
-		
+
 		static void Main(string[] args)
 		{
 			#region 0 Why Generics ?
@@ -193,8 +190,91 @@ namespace Demo01
 			//P01.Name = "Ahmed";
 			//P01.Age = 30;
 			//Console.WriteLine($"Create : {P01}"); 
-			#endregion 
 			#endregion
+			#endregion
+
+			#region 06 default Keyword
+
+			//SafeList<int> safeList = new();
+			//safeList.Add(10);
+			//safeList.Add(20);
+			//Console.WriteLine($"Index 0: {safeList.GetAt(0)}");
+			//Console.WriteLine($"Index 5: {safeList.GetAt(5)} returns Default Value");
+
+			#endregion
+
+			#region 07 Covariance & Contravariance
+
+			// Default ---> Invariance
+
+			#region Example 01
+
+			#region Covariance
+			///// Covariance ---> Out
+			//CatShelter catShelter = new CatShelter();
+			//// IShelter<Cat> catShelter02 = catShelter;
+
+			//IShelter<Animal> animalShelter = catShelter;
+
+			//Animal animal = animalShelter.GetAnimal();
+
+			//animalShelter.Treat(new Cat("C01"));
+			//animalShelter.Treat(new Dog("D01")); 
+			#endregion
+
+			#region Contravariance
+			//AnimalShelter animalShelter = new AnimalShelter();
+			//// IShelter<Animal> animalShelter02 = animalShelter;
+
+			//IShelter<Cat> catShelter = animalShelter;
+			//IShelter<Dog> dogShelter = animalShelter;
+
+			////Cat cat = catShelter.GetAnimal();
+
+			//catShelter.Treat(new Cat("C01"));
+			//dogShelter.Treat(new Dog("C01")); 
+			#endregion
+
+			#endregion
+
+			#region Example 02
+
+			#region Covariance
+			//IProducer<Dog> dogProducer = new DogProducer();
+			//IProducer<Animal> animalProducer = dogProducer;
+
+
+			//Animal animal = animalProducer.Produce();
+			//Console.WriteLine($"{animal.Name}"); 
+			#endregion
+
+			#region Contravariance
+			//IConsumer<Animal> animalConsumer = new AnimalConsumer();
+			//IConsumer<Dog> dogConsumer = animalConsumer; // Contravariance
+
+			//dogConsumer.Consume(new Dog("Rex")); 
+			#endregion
+
+
+			#endregion
+
+			#endregion
+
+			#region 08 Static Memebers
+			//// Each Type Parameter Creates A Sperated Static Field
+			//Console.WriteLine(Counter<int>.Count); // 0
+			//Counter<int>.Increment();
+			//Counter<int>.Increment();
+			//Counter<int>.Increment();
+			//Console.WriteLine(Counter<int>.Count); // 3
+
+			//Counter<string>.Increment();
+
+			//Console.WriteLine(Counter<int>.Count); // 4 
+			#endregion
+
+
+
 
 		}
 	}

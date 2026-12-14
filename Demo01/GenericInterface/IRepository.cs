@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Demo01.GenericInterface
 {
-	internal interface IRepository<T>
+	internal interface IRepository<T> // Can Use As Input Or Output Invariance
 	{
 		void Add(T product);
 
